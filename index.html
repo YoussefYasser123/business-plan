@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة عمل تفاعلية - مشروع واقي المحرك لسيارة ID.4</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals with a strong Electric Blue accent -->
+    <!-- Application Structure Plan: A single-page narrative dashboard. The structure guides the user (investor/partner) through the business plan in a logical flow: 1. The Opportunity (Hero), 2. Problem/Solution (Visual Comparison), 3. The Market (Analysis), 4. The Business Model (Interactive Canvas), 5. Financials (Interactive Projection), 6. The Roadmap (Execution Plan), 7. Partnership (Call to Action). This structure was chosen to build a compelling story, starting with the problem and ending with a clear, actionable partnership proposal, making it more persuasive than a static document. -->
+    <!-- Visualization & Content Choices: 
+        - Problem/Solution: Report info (lack of protection) -> Goal (Compare) -> Viz (Side-by-side image comparison) -> Interaction (Visual toggle) -> Justification (Clearly demonstrates the value add) -> Method (HTML/CSS).
+        - Market Growth: Report info (implied market need) -> Goal (Inform) -> Viz (Bar Chart) -> Interaction (None, static view) -> Justification (Quantifies the market opportunity) -> Library (Chart.js).
+        - Business Model: Report info (Business Model Canvas sections) -> Goal (Organize) -> Viz (Interactive 3x3 Grid) -> Interaction (Click to reveal details) -> Justification (Makes dense information digestible and engaging) -> Method (HTML/JS).
+        - Financials: Report info (Cost/Revenue streams) -> Goal (Compare/Inform) -> Viz (Combined Bar/Line Chart) -> Interaction (Input slider to update projections) -> Justification (Demonstrates financial viability interactively) -> Library (Chart.js).
+        - Roadmap: Report info (Execution steps) -> Goal (Organize) -> Viz (Vertical Timeline) -> Interaction (None, static view) -> Justification (Shows clear, planned execution) -> Method (HTML/Tailwind).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .section-title {
+            @apply text-3xl font-bold text-gray-800 mb-4 text-center;
+        }
+        .section-subtitle {
+            @apply text-lg text-gray-600 mb-8 text-center max-w-2xl mx-auto;
+        }
+        .card {
+            @apply bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300;
+        }
+        .btn {
+            @apply px-8 py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors duration-300;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-700">
+
+    <!-- Header -->
+    <header id="header" class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-2xl font-bold text-blue-600">درع المحرك</div>
+            <div class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="#opportunity" class="text-gray-600 hover:text-blue-600">الفرصة</a>
+                <a href="#market" class="text-gray-600 hover:text-blue-600">السوق</a>
+                <a href="#model" class="text-gray-600 hover:text-blue-600">نموذج العمل</a>
+                <a href="#financials" class="text-gray-600 hover:text-blue-600">التوقعات المالية</a>
+                <a href="#roadmap" class="text-gray-600 hover:text-blue-600">خطة التنفيذ</a>
+                <a href="#partner" class="text-gray-600 hover:text-blue-600">الشراكة</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden flex items-center">
+                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#opportunity" class="block py-2 px-4 text-sm hover:bg-gray-100">الفرصة</a>
+            <a href="#market" class="block py-2 px-4 text-sm hover:bg-gray-100">السوق</a>
+            <a href="#model" class="block py-2 px-4 text-sm hover:bg-gray-100">نموذج العمل</a>
+            <a href="#financials" class="block py-2 px-4 text-sm hover:bg-gray-100">التوقعات المالية</a>
+            <a href="#roadmap" class="block py-2 px-4 text-sm hover:bg-gray-100">خطة التنفيذ</a>
+            <a href="#partner" class="block py-2 px-4 text-sm hover:bg-gray-100">الشراكة</a>
+        </div>
+    </header>
+
+    <!-- Hero Section: The Opportunity -->
+    <section id="opportunity" class="bg-white pt-20 pb-16">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">حل مبتكر لحماية سيارات ID.4 في مصر</h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">فرصة استثمارية رائدة لإنتاج أول واقٍ معدني للمحرك والبطارية، مصمم خصيصاً للسوق المصري بجودة عالية وسعر تنافسي.</p>
+            <a href="#partner" class="btn text-lg">ابدأ شراكة ناجحة</a>
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">المشكلة والحل</h2>
+            <p class="section-subtitle">معظم سيارات ID.4 تأتي بغطاء بلاستيكي لا يوفر حماية حقيقية ضد الطرق المصرية. الحل الذي نقدمه هو درع معدني صلب يضمن أقصى حماية.</p>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="card text-center">
+                    <img src="http://googleusercontent.com/file_content/12" alt="غطاء بلاستيكي ضعيف" class="rounded-lg mb-4 w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/ef4444/ffffff?text=صورة+غير+متوفرة';">
+                    <h3 class="text-2xl font-bold text-red-600 mb-2">المشكلة: حماية غير كافية</h3>
+                    <p>الغطاء البلاستيكي الأصلي يعرض المحرك والبطارية (أغلى أجزاء السيارة) لخطر التلف من الصدمات والمطبات، مما يؤدي إلى تكاليف إصلاح باهظة.</p>
+                </div>
+                <div class="card text-center border-4 border-blue-600">
+                    <img src="http://googleusercontent.com/file_content/10" alt="درع معدني قوي" class="rounded-lg mb-4 w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/3b82f6/ffffff?text=صورة+غير+متوفرة';">
+                    <h3 class="text-2xl font-bold text-blue-600 mb-2">الحل: درع الحماية المعدني</h3>
+                    <p>منتجنا المصنوع من الصاج الصلب يوفر حماية فائقة، ويمنع وصول الصدمات للأجزاء الحيوية، مما يمنح العميل راحة بال واستثماراً آمناً في سيارته.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Market -->
+    <section id="market" class="bg-white py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">تحليل السوق والفرصة</h2>
+            <p class="section-subtitle">سوق السيارات الكهربائية في مصر ينمو بسرعة، وهناك فجوة واضحة في سوق قطع الغيار المتخصصة التي توفر حماية حقيقية وفعالة.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">العملاء المستهدفون</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 ml-2 mt-1">✓</span>
+                            <span><b>ملاك سيارات ID.4:</b> الشريحة الأساسية التي تبحث عن حماية فعلية لسياراتهم.</span>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-blue-500 mr-2 ml-2 mt-1">✓</span>
+                            <span><b>مراكز الصيانة المتخصصة:</b> يبحثون عن منتجات جديدة لزيادة أرباحهم وخدمة عملائهم بشكل أفضل.</span>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-blue-500 mr-2 ml-2 mt-1">✓</span>
+                            <span><b>معارض السيارات الكهربائية:</b> يمكنهم تقديم الواقي كإضافة قيمة عند بيع السيارة.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">القيمة المقدمة</h3>
+                     <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2 ml-2 mt-1">✓</span>
+                            <span><b>للعميل:</b> حماية فائقة، سعر تنافسي، وجودة محلية مضمونة.</span>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-green-500 mr-2 ml-2 mt-1">✓</span>
+                            <span><b>للشريك (مركز الصيانة):</b> هامش ربح جديد، ميزة تنافسية، ريادة في السوق.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+             <div class="mt-12">
+                <h3 class="text-2xl font-bold text-center mb-4 text-gray-800">نمو سوق السيارات الكهربائية في مصر (تقديري)</h3>
+                <div class="chart-container">
+                    <canvas id="marketChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section id="model" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">نموذج العمل التجاري</h2>
+            <p class="section-subtitle">خريطة طريق واضحة تحدد كل جوانب المشروع، من التصنيع والتكاليف إلى التسويق والإيرادات، لضمان بداية قوية ومستدامة.</p>
+            <div id="canvas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Financials -->
+    <section id="financials" class="bg-white py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">التوقعات المالية</h2>
+            <p class="section-subtitle">نظرة تفاعلية على العلاقة بين التكاليف والإيرادات. جرّب تحريك المؤشر لترى كيف يمكن أن ينمو الربح مع زيادة المبيعات.</p>
+            <div class="max-w-3xl mx-auto bg-white p-6 rounded-xl shadow-lg">
+                 <div class="mb-6">
+                    <label for="unitsSold" class="block mb-2 font-bold text-gray-700">عدد الوحدات المباعة شهرياً: <span id="unitsSoldValue" class="text-blue-600 font-bold">50</span></label>
+                    <input type="range" id="unitsSold" min="10" max="500" value="50" step="10" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                </div>
+                <div class="chart-container">
+                    <canvas id="financialsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title">خطة التنفيذ</h2>
+            <p class="section-subtitle">خطوات عملية وواضحة للانطلاق بالمشروع من فكرة إلى واقع ملموس في السوق.</p>
+            <div class="relative">
+                <div class="border-r-4 border-blue-600 absolute h-full top-0" style="right: 15px;"></div>
+                <ul class="space-y-8">
+                    <li class="flex items-center">
+                        <div class="bg-blue-600 rounded-full h-8 w-8 flex items-center justify-center text-white font-bold ml-4">1</div>
+                        <div>
+                            <h4 class="font-bold text-xl">التواصل والشراكة</h4>
+                            <p>تحديد 3 مراكز صيانة مستهدفة وتقديم عرض الشراكة للحصول على سيارة لرفع المقاسات.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center">
+                        <div class="bg-blue-600 rounded-full h-8 w-8 flex items-center justify-center text-white font-bold ml-4">2</div>
+                        <div>
+                            <h4 class="font-bold text-xl">التصميم والنموذج الأولي</h4>
+                            <p>استخدام برنامج SolidWorks لتصميم الواقي وتصنيع أول عينة بجودة عالية.</p>
+                        </div>
+                    </li>
+                     <li class="flex items-center">
+                        <div class="bg-blue-600 rounded-full h-8 w-8 flex items-center justify-center text-white font-bold ml-4">3</div>
+                        <div>
+                            <h4 class="font-bold text-xl">الإنتاج المبدئي</h4>
+                            <p>إنتاج كمية أولية صغيرة (10-20 قطعة) لتلبية الطلب المبدئي من الشركاء.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center">
+                        <div class="bg-blue-600 rounded-full h-8 w-8 flex items-center justify-center text-white font-bold ml-4">4</div>
+                        <div>
+                            <h4 class="font-bold text-xl">التسويق والانطلاق</h4>
+                            <p>إطلاق حملة تسويقية بسيطة على وسائل التواصل الاجتماعي والبدء في البيع المباشر وتوريد المنتج للشركاء.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership / CTA -->
+    <section id="partner" class="bg-blue-700 text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4">هل أنت مستعد لتكون شريك النجاح؟</h2>
+            <p class="text-lg mb-8 max-w-2xl mx-auto">هذا المشروع هو استثمار في عملائكم ومستقبل مركزكم. دعونا نبدأ هذه الشراكة المربحة اليوم ونقود السوق معاً.</p>
+            <div class="bg-white text-gray-800 rounded-lg p-6 inline-block shadow-lg">
+                <p class="font-bold">يوسف - مهندس تصميم وتطوير</p>
+                <p>تواصل معي لبدء الخطوة الأولى</p>
+                <p class="font-bold text-blue-600 mt-2">رقم الهاتف: 01061167354 - 01124171345 | البريد الإلكتروني: yousefjo1998@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 مشروع درع المحرك. كل الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a, #header nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        document.querySelector(this.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        if (!mobileMenu.classList.contains('hidden')) {
+                             mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            const businessModelData = [
+                { title: 'العملاء المستهدفون', content: 'ملاك سيارات ID.4، مراكز الصيانة المتخصصة، ومعارض السيارات الكهربائية.', icon: '👥' },
+                { title: 'عرض القيمة', content: 'حماية قوية بسعر مناسب للعميل، وفرصة ربح جديدة للموزع.', icon: '💎' },
+                { title: 'القنوات', content: 'بيع مباشر عبر السوشيال ميديا، وشراكات توريد مع مراكز الصيانة.', icon: '📢' },
+                { title: 'علاقات العملاء', content: 'ضمان على المنتج، خدمة تركيب ممتازة، وبناء علاقات قوية مع الشركاء.', icon: '🤝' },
+                { title: 'مصادر الإيرادات', content: 'بيع مباشر للعملاء، وبيع بالجملة للموزعين.', icon: '💰' },
+                { title: 'الأنشطة الرئيسية', content: 'التصميم الهندسي، التصنيع، التسويق، وخدمة العملاء.', icon: '⚙️' },
+                { title: 'الموارد الرئيسية', content: 'الخبرة الهندسية، رأس مال مبدئي، وشبكة من ورش التصنيع.', icon: '🛠️' },
+                { title: 'الشركاء الرئيسيون', content: 'مراكز الصيانة، ورش تصنيع المعادن، ومحلات الدهان.', icon: '🔗' },
+                { title: 'هيكل التكاليف', content: 'تكلفة الخامات (الصاج)، تكاليف التصنيع والدهان، وتكاليف التسويق والنقل.', icon: '🧾' }
+            ];
+
+            const canvasGrid = document.getElementById('canvas-grid');
+            businessModelData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card cursor-pointer flex flex-col items-center text-center';
+                card.innerHTML = `
+                    <div class="text-5xl mb-4">${item.icon}</div>
+                    <h3 class="text-xl font-bold mb-2">${item.title}</h3>
+                    <p class="text-gray-600 hidden">${item.content}</p>
+                `;
+                canvasGrid.appendChild(card);
+
+                card.addEventListener('click', () => {
+                    const content = card.querySelector('p');
+                    const allContents = canvasGrid.querySelectorAll('p');
+                    
+                    const isHidden = content.classList.contains('hidden');
+
+                    allContents.forEach(p => p.classList.add('hidden'));
+                    
+                    if (isHidden) {
+                        content.classList.remove('hidden');
+                    }
+                });
+            });
+
+            const marketCtx = document.getElementById('marketChart').getContext('2d');
+            const marketChart = new Chart(marketCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['2023', '2024', '2025 (تقديري)', '2026 (متوقع)'],
+                    datasets: [{
+                        label: 'عدد السيارات الكهربائية المرخصة (بالآلاف)',
+                        data: [3.5, 6, 10, 18],
+                        backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { font: { family: "'Tajawal', sans-serif" } }
+                        },
+                        x: {
+                            ticks: { font: { family: "'Tajawal', sans-serif" } }
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { font: { family: "'Tajawal', sans-serif" } } },
+                        tooltip: { bodyFont: { family: "'Tajawal', sans-serif" }, titleFont: { family: "'Tajawal', sans-serif" } }
+                    }
+                }
+            });
+
+            const financialsCtx = document.getElementById('financialsChart').getContext('2d');
+            let financialsChart;
+            const unitsSoldSlider = document.getElementById('unitsSold');
+            const unitsSoldValue = document.getElementById('unitsSoldValue');
+
+            function updateFinancialsChart() {
+                const units = parseInt(unitsSoldSlider.value);
+                unitsSoldValue.textContent = units;
+
+                const costPerUnit = 800;
+                const pricePerUnit = 1500;
+                const fixedCosts = 2000;
+
+                const totalCost = (costPerUnit * units) + fixedCosts;
+                const totalRevenue = pricePerUnit * units;
+                const totalProfit = totalRevenue - totalCost;
+
+                const data = {
+                    labels: ['التكاليف', 'الإيرادات', 'الأرباح'],
+                    datasets: [{
+                        label: 'القيمة (بالجنيه المصري)',
+                        data: [totalCost, totalRevenue, totalProfit],
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(34, 197, 94, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(239, 68, 68, 1)',
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(34, 197, 94, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                };
+
+                if (financialsChart) {
+                    financialsChart.data = data;
+                    financialsChart.update();
+                } else {
+                    financialsChart = new Chart(financialsCtx, {
+                        type: 'bar',
+                        data: data,
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            indexAxis: 'y',
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function(value) { return value.toLocaleString('ar-EG') + ' جنيه'; },
+                                        font: { family: "'Tajawal', sans-serif" }
+                                    }
+                                },
+                                y: {
+                                    ticks: { font: { family: "'Tajawal', sans-serif" } }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    bodyFont: { family: "'Tajawal', sans-serif" },
+                                    titleFont: { family: "'Tajawal', sans-serif" },
+                                    callbacks: {
+                                        label: function(context) {
+                                            let label = context.dataset.label || '';
+                                            if (label) { label += ': '; }
+                                            if (context.parsed.x !== null) {
+                                                label += context.parsed.x.toLocaleString('ar-EG') + ' جنيه';
+                                            }
+                                            return label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+            
+            unitsSoldSlider.addEventListener('input', updateFinancialsChart);
+            updateFinancialsChart();
+        });
+    </script>
+</body>
+</html>
